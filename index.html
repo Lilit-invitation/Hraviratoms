@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Նարեկ — Ատամիկ և 1-ին Ծնունդ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-linen: #f6f1ea;
+      --bg-card: #fbf8f4;
+      --bg-warm: #efe7dc;
+      --ink-espresso: #231d19;
+      --ink-taupe: #62564c;
+      --accent-gold: #b8986b;
+      --border-hairline: rgba(35, 29, 25, 0.14);
+      --shadow-soft: 0 18px 45px rgba(35, 29, 25, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Armenian", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(184, 152, 107, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(184, 152, 107, 0.08), transparent 45%),
+        var(--bg-linen);
+      color: var(--ink-espresso);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, #fbf8f4 0%, #efe7dc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 450px;
+      background: #fbf8f4;
+      border: 1px solid var(--border-hairline);
+      border-radius: 28px;
+      padding: 38px 24px 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ornament {
+      font-size: 12px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .gate-title {
+      font-family: "Cormorant Garamond", "Noto Sans Armenian", serif;
+      font-size: 40px;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .gate-subtitle {
+      margin: 0 0 24px;
+      color: var(--ink-taupe);
+      font-size: 15px;
+    }
+
+    .gate-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #231d19;
+      cursor: pointer;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 18px 70px;
+    }
+
+    .hero-card,
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 26px;
+      padding: 24px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .frame {
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: var(--bg-warm);
+    }
+
+    .frame img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", "Noto Sans Armenian", serif;
+      font-size: 35px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", "Noto Sans Armenian", serif;
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-taupe);
+      font-size: 15px;
+    }
+
+    .divider {
+      width: 54px;
+      height: 1px;
+      background: rgba(184, 152, 107, 0.6);
+      margin: 16px auto;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-taupe);
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="gate" id="welcomeGate">
+    <div class="gate-card">
+      <div class="ornament">Սիրելի հյուրեր</div>
+      <h2 class="gate-title">Նարեկ</h2>
+      <p class="gate-subtitle">Ատամիկ և 1-ին Ծնունդ</p>
+      <button type="button" class="gate-btn" id="openInvitationBtn">Բացել հրավիրատոմսը</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="hero-card">
+      <div class="frame">
+        <img src="IMG_1458.jpeg" alt="Նարեկ" />
+      </div>
+      <div class="kicker">Սիրով հրավիրում ենք</div>
+      <h1>Նարեկի ատամիկը և 1-ին տարեդարձը</h1>
+      <div class="divider"></div>
+      <p>
+        Մեր փոքրիկ հրաշքի առաջին ատամիկն ու առաջին տարեդարձը մեծ ուրախություն են մեզ համար։
+        Սիրով սպասում ենք ձեզ՝ միասին կիսելու այս գեղեցիկ օրը։
+      </p>
+    </section>
+
+    <section class="section-card">
+      <div class="frame">
+        <img src="IMG_1466.jpeg" alt="Օրն ու ժամը" />
+      </div>
+      <div class="kicker">Հանդիպման պահը</div>
+      <h2>Օրն ու ժամը</h2>
+      <p>Տոնական օրվա մանրամասները շուտով կավելացվեն։</p>
+    </section>
+
+    <section class="section-card">
+      <div class="frame">
+        <img src="IMG_1467.jpeg" alt="Վայրը" />
+      </div>
+      <div class="kicker">Տոնական վայրը</div>
+      <h2>Վայրը</h2>
+      <p>Սպասում ենք ձեզ ջերմ ու տոնական մթնոլորտում։</p>
+    </section>
+
+    <div class="footer-note">Սիրով՝ Նարեկի ընտանիք</div>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("openInvitationBtn");
+    const gate = document.getElementById("welcomeGate");
+    if (openBtn && gate) {
+      openBtn.addEventListener("click", function () {
+        gate.classList.add("hidden");
+      });
+    }
+  </script>
+</body>
+</html>
