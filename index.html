@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Նարեկ — Ատամիկ և 1-ին Ծնունդ | 09.01.2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Armenian:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-linen: #f6f1ea;
+      --bg-card: #fbf8f4;
+      --bg-warm: #efe7dc;
+      --ink-espresso: #231d19;
+      --ink-taupe: #62564c;
+      --accent-gold: #b8986b;
+      --accent-gold-soft: #dfd0b8;
+      --accent-sage: #7e8b74;
+      --border-hairline: rgba(35, 29, 25, 0.12);
+      --shadow-soft: 0 22px 50px rgba(35, 29, 25, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif Armenian", "Cormorant Garamond", Georgia, serif;
+      background-color: var(--bg-linen);
+      color: var(--ink-espresso);
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(184, 152, 107, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(126, 139, 116, 0.1) 0%, transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(35, 29, 25, 0.015) 0px,
+          rgba(35, 29, 25, 0.015) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(35, 29, 25, 0.012) 0px,
+          rgba(35, 29, 25, 0.012) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+
+    .page-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .invite-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .section {
+      padding: 40px 28px;
+      position: relative;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-taupe);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .hero {
+      padding-top: 34px;
+      padding-bottom: 38px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(239, 231, 220, 0.72) 0%, rgba(251, 248, 244, 0.2) 100%);
+    }
+
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ink-taupe);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 9vw, 50px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      margin: 10px 0 6px;
+      color: var(--ink-espresso);
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--ink-taupe);
+      letter-spacing: 0.08em;
+      margin-bottom: 26px;
+    }
+
+    .arch-frame-wrap {
+      position: relative;
+      width: min(310px, 78vw);
+      margin: 0 auto 24px;
+    }
+
+    .arch-frame-border {
+      position: relative;
+      border-radius: 170px 170px 24px 24px;
+      padding: 10px;
+      background: linear-gradient(160deg, var(--accent-gold-soft), rgba(184, 152, 107, 0.25));
+      box-shadow: 0 14px 32px rgba(35, 29, 25, 0.12);
+    }
+
+    .arch-photo-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 162px 162px 18px 18px;
+      overflow: hidden;
+      background: var(--bg-warm);
+      position: relative;
+    }
+
+    .arch-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      border: 1px solid rgba(184, 152, 107, 0.45);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: var(--ink-espresso);
+      font-weight: 500;
+    }
+
+    .date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .letter-block {
+      text-align: center;
+    }
+
+    .letter-heading {
+      font-size: 24px;
+      font-weight: 500;
+      margin: 10px 0 18px;
+      line-height: 1.35;
+    }
+
+    .letter-copy {
+      font-size: 15px;
+      color: var(--ink-taupe);
+      max-width: 440px;
+      margin: 0 auto 16px;
+    }
+
+    .letter-copy strong {
+      color: var(--ink-espresso);
+      font-weight: 600;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px auto 8px;
+      color: var(--accent-gold);
+      font-size: 13px;
+      letter-spacing: 0.25em;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 54px;
+      background: linear-gradient(90deg, transparent, rgba(184, 152, 107, 0.65), transparent);
+    }
+
+    .tooth-feature {
+      text-align: center;
+    }
+
+    .tooth-mask-wrap {
+      width: min(270px, 70vw);
+      margin: 20px auto 18px;
+      filter: drop-shadow(0 14px 24px rgba(35, 29, 25, 0.14));
+    }
+
+    .tooth-svg-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tooth-caption {
+      font-size: 14.5px;
+      color: var(--ink-taupe);
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .detail-box {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-taupe);
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-espresso);
+    }
+
+    .detail-sub {
+      font-size: 13.5px;
+      color: var(--ink-taupe);
+      margin-top: 4px;
+    }
+
+    .countdown-wrap {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1px solid rgba(184, 152, 107, 0.45);
+      border-radius: 22px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .time-cell {
+      background: var(--bg-warm);
+      border-radius: 14px;
+      padding: 12px 6px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .time-num {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink-espresso);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit {
+      font-size: 11px;
+      color: var(--ink-taupe);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .venue-card {
+      margin-top: 18px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-warm);
+    }
+
+    .venue-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .venue-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .venue-name {
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .venue-address {
+      font-size: 14px;
+      color: var(--ink-taupe);
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-espresso);
+      background: var(--ink-espresso);
+      color: var(--bg-card);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #382e28;
+      transform: translateY(-1px);
+    }
+
+    .rsvp-box {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-top: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-taupe);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(35, 29, 25, 0.18);
+      background: var(--bg-card);
+      color: var(--ink-espresso);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(35, 29, 25, 0.18);
+      background: var(--bg-card);
+      color: var(--ink-espresso);
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn.is-active {
+      background: var(--ink-espresso);
+      color: var(--bg-card);
+      border-color: var(--ink-espresso);
+    }
+
+    .guest-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid rgba(35, 29, 25, 0.18);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 29, 25, 0.2);
+      background: var(--bg-warm);
+      color: var(--ink-espresso);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guest-count-val {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .rsvp-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(126, 139, 116, 0.16);
+      color: var(--ink-espresso);
+      font-size: 13.5px;
+      display: none;
+      text-align: center;
+    }
+
+    .rsvp-status.is-visible {
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 26px 24px 32px;
+      font-size: 13px;
+      color: var(--ink-taupe);
+      background: linear-gradient(180deg, rgba(251, 248, 244, 0.2) 0%, rgba(239, 231, 220, 0.65) 100%);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .footer-signature {
+      margin-top: 6px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-espresso);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .section {
+        padding: 34px 20px;
+      }
+
+      .countdown-grid {
+        gap: 6px;
+      }
+
+      .time-num {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <article class="invite-card">
+      <section class="section hero">
+        <div class="hero-top-meta">
+          <span>ՀՐԱՎԻՐԱՏՈՄՍ</span>
+          <span>09.01.2027</span>
+        </div>
+
+        <p class="eyebrow">ԱՏԱՄԻԿ ԵՎ 1-ԻՆ ԾՆՈՒՆԴ</p>
+        <h1 class="hero-title">Նարեկ</h1>
+        <p class="hero-subtitle">Մեր փոքրիկ հրաշքի առաջին տարեդարձն ու առաջին ատամիկը</p>
+
+        <div class="arch-frame-wrap">
+          <div class="arch-frame-border">
+            <div class="arch-photo-box">
+              <img
+                id="heroPhoto"
+                src="GEM_PHOTO_F0F9F842-168A-4137-B6E8-625D7316BFD0_L0_001_1380349E-161E-45A5-B3B9-1203EB6B408E_IMG_1466.jpeg"
+                alt="Նարեկի լուսանկարը"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="date-pill">
+          <span class="date-dot"></span>
+          <span>09 · 01 · 2027</span>
+          <span class="date-dot"></span>
+        </div>
+      </section>
+
+      <section class="section letter-block reveal">
+        <p class="eyebrow">ՍԻՐԵԼԻ ՀՅՈՒՐԵՐ</p>
+        <h2 class="letter-heading">Սիրով հրավիրում ենք կիսելու մեր ուրախությունը</h2>
+
+        <p class="letter-copy">
+          Անցավ մեր կյանքի ամենալուսավոր ու երջանիկ տարին՝ լի Նարեկի անկեղծ ժպիտներով ու առաջին քայլերով։
+          Այժմ նշում ենք նրա <strong>առաջին ատամիկի</strong> և <strong>1-ին ծննդյան</strong> գեղեցիկ օրը։
+        </p>
+
+        <p class="letter-copy">
+          Կցանկանայինք, որ այս առանձնահատուկ օրը լինեք մեր կողքին՝ ձեր ջերմ խոսքերով, բարեմաղթանքներով ու ներկայությամբ օրհնելու մեր փոքրիկի ապագա ճանապարհը։
+        </p>
+
+        <div class="ornament-divider">✦</div>
+      </section>
+
+      <section class="section tooth-feature reveal">
+        <p class="eyebrow">ԱՌԱՋԻՆ ԱՏԱՄԻԿԻ ՏՈՆ</p>
+
+        <div class="tooth-mask-wrap">
+          <svg
+            class="tooth-svg-frame"
+            viewBox="0 0 320 360"
+            role="img"
+            aria-label="Նարեկի լուսանկարը ատամիկի ուրվագծով"
+          >
+            <defs>
+              <clipPath id="toothClipPath">
+                <path
+                  d="M160 36
+                     C122 36, 104 54, 82 54
+                     C52 54, 34 78, 36 114
+                     C38 152, 58 178, 70 214
+                     C82 250, 86 318, 114 324
+                     C136 328, 146 264, 160 264
+                     C174 264, 184 328, 206 324
+                     C234 318, 238 250, 250 214
+                     C262 178, 282 152, 284 114
+                     C286 78, 268 54, 238 54
+                     C216 54, 198 36, 160 36 Z"
+                />
+              </clipPath>
+            </defs>
+
+            <path
+              d="M160 30
+                 C120 30, 102 48, 80 48
+                 C47 48, 28 75, 30 114
+                 C32 155, 52 181, 64 217
+                 C77 255, 81 324, 113 330
+                 C138 335, 147 271, 160 271
+                 C173 271, 182 335, 207 330
+                 C239 324, 243 255, 256 217
+                 C268 181, 288 155, 290 114
+                 C292 75, 273 48, 240 48
+                 C218 48, 200 30, 160 30 Z"
+              fill="#efe7dc"
+              stroke="#b8986b"
+              stroke-width="2.5"
+            />
+
+            <image
+              id="toothPhoto"
+              href="GEM_PHOTO_E412B982-0032-4467-B130-864AAFD964A5_L0_001_C1A36094-A318-4E8D-A90F-05CEEE4FD4A6_IMG_1467.jpeg"
+              x="26"
+              y="26"
+              width="268"
+              height="310"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#toothClipPath)"
+            />
+          </svg>
+        </div>
+
+        <p class="tooth-caption">
+          Թող Նարեկի կյանքը միշտ լինի պայծառ, առողջ ու լեցուն բարի հաջողություններով։
+        </p>
+      </section>
+
+      <section class="section reveal">
+        <p class="eyebrow">ՕՐԸ, ԺԱՄԸ ԵՎ ՎԱՅՐԸ</p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <div class="detail-label">Ամսաթիվ</div>
+            <div class="detail-value">09 հունվարի, 2027 թ.</div>
+            <div class="detail-sub">09.01.2027</div>
+          </div>
+
+          <div class="detail-box">
+            <div class="detail-label">Ժամը</div>
+            <div class="detail-value" id="eventTimeDisplay">Ժամը՝ շուտով</div>
+            <div class="detail-sub">Ժամը կհայտնենք լրացուցիչ</div>
+          </div>
+
+          <div class="detail-box">
+            <div class="detail-label">Վայրը</div>
+            <div class="detail-value">«Ծիծեռնակ» ռեստորան</div>
+            <div class="detail-sub">ք. Աշտարակ</div>
+          </div>
+        </div>
+
+        <div class="countdown-wrap">
+          <p class="eyebrow">ՄԻՆՉԵՎ ՏՈՆԸ ՄՆԱՑԵԼ Է</p>
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="time-cell">
+              <div class="time-num" id="daysCount">--</div>
+              <div class="time-unit">Օր</div>
+            </div>
+            <div class="time-cell">
+              <div class="time-num" id="hoursCount">--</div>
+              <div class="time-unit">Ժամ</div>
+            </div>
+            <div class="time-cell">
+              <div class="time-num" id="minutesCount">--</div>
+              <div class="time-unit">Րոպե</div>
+            </div>
+            <div class="time-cell">
+              <div class="time-num" id="secondsCount">--</div>
+              <div class="time-unit">Վրկ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="venue-card">
+          <img
+            id="venuePhoto"
+            class="venue-photo"
+            src="GEM_PHOTO_4027FF90-6ED4-450D-8905-60E56EE6B48E_L0_001_29FEED83-3F11-497C-B3A4-B76C74D0C09E_IMG_1458.jpeg"
+            alt="Ծիծեռնակ ռեստորան՝ ք. Աշտարակ"
+          />
+          <div class="venue-body">
+            <div class="venue-name">«Ծիծեռնակ» ռեստորան</div>
+            <div class="venue-address">ք. Աշտարակ</div>
+            <a
+              class="btn-primary"
+              href="https://www.google.com/maps/search/?api=1&query=%D4%AE%D5%AB%D5%AE%D5%A5%D5%BC%D5%B6%D5%A1%D5%AF+%D5%BC%D5%A5%D5%BD%D5%BF%D5%B8%D6%80%D5%A1%D5%B6+%D4%B1%D5%B8%D5%BF%D5%A1%D6%80%D5%A1%D5%AF"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Քարտեզ / Ինչպես հասնել
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <p class="eyebrow">ՆԵՐԿԱՅՈՒԹՅԱՆ ՀԱՍՏԱՏՈՒՄ</p>
+        <h2 class="letter-heading" style="font-size: 21px; margin-bottom: 6px;">Կսպասենք ձեր պատասխանին</h2>
+        <p class="letter-copy" style="font-size: 13.5px; margin-bottom: 14px;">
+          Կարող եք նշել ձեր անունը, մասնակցությունը և հյուրերի քանակը։
+        </p>
+
+        <div class="rsvp-box">
+          <div class="field-group">
+            <label class="field-label" for="guestName">Անուն, ազգանուն</label>
+            <input
+              type="text"
+              id="guestName"
+              class="field-input"
+              placeholder="Օրինակ՝ Անի և Դավիթ"
+            />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Մասնակցություն</span>
+            <div class="choice-row">
+              <button type="button" class="choice-btn is-active" id="attendingYes">Սիրով կգանք</button>
+              <button type="button" class="choice-btn" id="attendingNo">Չենք կարողանա</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Հյուրերի քանակ</span>
+            <div class="guest-counter">
+              <button type="button" class="step-btn" id="minusGuest" aria-label="Պակասեցնել">−</button>
+              <span class="guest-count-val" id="guestCountLabel">2 հոգի</span>
+              <button type="button" class="step-btn" id="plusGuest" aria-label="Ավելացնել">+</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="guestNote">Բարեմաղթանք կամ նշում (ըստ ցանկության)</label>
+            <input
+              type="text"
+              id="guestNote"
+              class="field-input"
+              placeholder="Քո ջերմ խոսքերը Նարեկին..."
+            />
+          </div>
+
+          <button type="button" class="btn-primary" id="saveRsvpBtn">Պահպանել պատասխանը</button>
+          <div class="rsvp-status" id="rsvpStatusBox"></div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <div>Սպասում ենք ձեզ մեծ սիրով ու ջերմությամբ</div>
+        <div class="footer-signature">Նարեկի ընտանիք</div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const INVITATION_CONFIG = {
+      childName: "Նարեկ",
+      dateDisplay: "09.01.2027",
+      timeText: "Ժամը՝ շուտով",
+      venueName: "«Ծիծեռնակ» ռեստորան",
+      venueCity: "ք. Աշտարակ",
+      targetIso: "2027-01-09T14:00:00+04:00"
+    };
+
+    document.getElementById("eventTimeDisplay").textContent = INVITATION_CONFIG.timeText;
+
+    function updateCountdown() {
+      const targetMs = new Date(INVITATION_CONFIG.targetIso).getTime();
+      const nowMs = Date.now();
+      const diff = Math.max(0, targetMs - nowMs);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("daysCount").textContent = String(days).padStart(2, "0");
+      document.getElementById("hoursCount").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutesCount").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("secondsCount").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    let guestCount = 2;
+    let isAttending = true;
+
+    const attendingYes = document.getElementById("attendingYes");
+    const attendingNo = document.getElementById("attendingNo");
+    const minusGuest = document.getElementById("minusGuest");
+    const plusGuest = document.getElementById("plusGuest");
+    const guestCountLabel = document.getElementById("guestCountLabel");
+    const saveRsvpBtn = document.getElementById("saveRsvpBtn");
+    const rsvpStatusBox = document.getElementById("rsvpStatusBox");
+
+    function renderGuestCount() {
+      guestCountLabel.textContent = guestCount + (guestCount === 1 ? " հոգի" : " հոգի");
+    }
+
+    attendingYes.addEventListener("click", () => {
+      isAttending = true;
+      attendingYes.classList.add("is-active");
+      attendingNo.classList.remove("is-active");
+    });
+
+    attendingNo.addEventListener("click", () => {
+      isAttending = false;
+      attendingNo.classList.add("is-active");
+      attendingYes.classList.remove("is-active");
+    });
+
+    minusGuest.addEventListener("click", () => {
+      if (guestCount > 1) {
+        guestCount -= 1;
+        renderGuestCount();
+      }
+    });
+
+    plusGuest.addEventListener("click", () => {
+      if (guestCount < 20) {
+        guestCount += 1;
+        renderGuestCount();
+      }
+    });
+
+    saveRsvpBtn.addEventListener("click", () => {
+      const nameVal = document.getElementById("guestName").value.trim() || "Հյուր";
+      const noteVal = document.getElementById("guestNote").value.trim();
+      const statusText = isAttending
+        ? `Շնորհակալություն, ${nameVal}։ Նշվել է մասնակցություն (${guestCount} հոգի)${noteVal ? `՝ «${noteVal}»` : ""}։`
+        : `Շնորհակալություն տեղեկացնելու համար, ${nameVal}։`;
+
+      rsvpStatusBox.textContent = statusText;
+      rsvpStatusBox.classList.add("is-visible");
+    });
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
