@@ -59,7 +59,6 @@
         );
     }
 
-    /* Նախամուտքային (բացվող) էկրան */
     .welcome-gate {
       position: fixed;
       inset: 0;
@@ -161,6 +160,29 @@
     .btn-open-invite:hover {
       background: #382e28;
       transform: translateY(-1px);
+    }
+
+    .music-toggle-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 152, 107, 0.6);
+      background: rgba(251, 248, 244, 0.94);
+      color: var(--ink-espresso);
+      font-family: inherit;
+      font-size: 12.5px;
+      box-shadow: 0 10px 24px rgba(35, 29, 25, 0.14);
+      cursor: pointer;
+    }
+
+    .music-toggle-btn.is-visible {
+      display: inline-flex;
     }
 
     .page-shell {
@@ -632,7 +654,12 @@
   </style>
 </head>
 <body>
-  <!-- Նախամուտքային հայերեն էկրան -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+  <button type="button" class="music-toggle-btn" id="musicToggleBtn" aria-label="Երաժշտություն">
+    <span id="musicIcon">♫</span>
+    <span id="musicLabel">Երգը միացված է</span>
+  </button>
+
   <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-label="Հրավիրատոմսի մուտք">
     <div class="welcome-card">
       <p class="welcome-kicker">ՍԻՐԵԼԻ ՀՅՈՒՐ</p>
@@ -884,11 +911,33 @@
     const welcomeGate = document.getElementById("welcomeGate");
     const openInviteBtn = document.getElementById("openInviteBtn");
     const mainInvitation = document.getElementById("mainInvitation");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicLabel = document.getElementById("musicLabel");
+
+    function updateMusicButtonUi() {
+      if (bgMusic.paused) {
+        musicLabel.textContent = "Երգը անջատված է";
+      } else {
+        musicLabel.textContent = "Երգը միացված է";
+      }
+    }
 
     openInviteBtn.addEventListener("click", () => {
       welcomeGate.classList.add("is-hidden");
       mainInvitation.classList.add("is-revealed");
+      musicToggleBtn.classList.add("is-visible");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      bgMusic.play().then(updateMusicButtonUi).catch(updateMusicButtonUi);
+    });
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicButtonUi).catch(updateMusicButtonUi);
+      } else {
+        bgMusic.pause();
+        updateMusicButtonUi();
+      }
     });
 
     const INVITATION_CONFIG = {
