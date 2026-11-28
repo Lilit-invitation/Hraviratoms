@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Նարեկ — Ատամիկ և 1-ին Ծնունդ</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f7f2ea;
+      color: #251f1b;
+      text-align: center;
+    }
+    #gate {
+      position: fixed;
+      inset: 0;
+      background: #f7f2ea;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 10;
+    }
+    .card {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      background: #fffdf9;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    button {
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      background: #251f1b;
+      color: #fff;
+      cursor: pointer;
+    }
+    .music-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <div id="gate">
+    <h1>Նարեկ • 1</h1>
+    <p>Ատամիկ և 1-ին Ծնունդ</p>
+    <button type="button" id="openBtn">Բացել հրավիրատոմսը</button>
+  </div>
+
+  <div class="card">
+    <img src="IMG_1458.jpeg" alt="Նարեկ" />
+    <h2>Նարեկի ատամիկը և 1-ին տարեդարձը</h2>
+    <p><strong>09.01.2027</strong></p>
+    <p>Սիրով հրավիրում ենք ձեզ միասին նշելու մեր փոքրիկի առաջին ատամիկն ու 1-ին տարեդարձը։</p>
+  </div>
+
+  <div class="card">
+    <img src="IMG_1466.jpeg" alt="Ծիծեռնակ" />
+    <h2>«Ծիծեռնակ» ռեստորան</h2>
+    <p>Սպասում ենք ձեզ ջերմ ու տոնական մթնոլորտում։</p>
+  </div>
+
+  <div class="card">
+    <img src="IMG_1467.jpeg" alt="Հիշողություններ" />
+    <h2>Սիրով՝ Նարեկի ընտանիք</h2>
+  </div>
+
+  <button type="button" class="music-float" id="musicBtn">Երգը</button>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const gate = document.getElementById("gate");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    openBtn.onclick = function () {
+      gate.style.display = "none";
+      music.play().catch(function () {});
+    };
+
+    musicBtn.onclick = function () {
+      if (music.paused) {
+        music.play().catch(function () {});
+      } else {
+        music.pause();
+      }
+    };
+  </script>
+</body>
+</html>
